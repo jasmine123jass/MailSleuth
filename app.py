@@ -16,7 +16,28 @@ from src.email_forensics import parse_email_bytes, parse_email_text
 from src.osint_tools import OSINTTools
 
 load_dotenv()
+# Load Streamlit Cloud secrets into environment variables
+SECRET_KEYS = [
+    "GROQ_API_KEY",
+    "GROQ_MODEL",
+    "IPINFO_TOKEN",
+    "ABUSEIPDB_API_KEY",
+    "VIRUSTOTAL_API_KEY",
+    "MAX_RUN_BUDGET_USD",
+    "COST_IPINFO_PER_CALL_USD",
+    "COST_ABUSEIPDB_PER_CALL_USD",
+    "COST_VIRUSTOTAL_PER_CALL_USD",
+    "COST_RDAP_PER_CALL_USD",
+    "COST_DNS_PER_LOOKUP_USD",
+]
 
+for key in SECRET_KEYS:
+    try:
+        value = st.secrets.get(key)
+        if value:
+            os.environ[key] = str(value)
+    except Exception:
+        pass
 
 def build_pdf_report(evidence: dict, report: dict, costs: dict, cost_rows: list) -> bytes:
     """Build a clean, printable PDF investigation report."""
