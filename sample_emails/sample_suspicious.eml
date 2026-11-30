@@ -1,0 +1,12 @@
+From: "Payroll Team" <payroll@example-attacker.test>
+Reply-To: "Urgent Payroll" <claims@different-domain.test>
+Return-Path: <bounce@example-attacker.test>
+Subject: Action required: review your payroll statement
+Message-ID: <demo-001@example-attacker.test>
+Received: from relay.example-attacker.test (relay.example-attacker.test [8.8.8.8]) by mx.example.test with ESMTPS id DEMO001;
+Authentication-Results: mx.example.test; spf=fail smtp.mailfrom=example-attacker.test; dkim=none; dmarc=fail header.from=example-attacker.test
+Received-SPF: fail (example.test: domain of example-attacker.test does not designate 8.8.8.8 as permitted sender)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+This is a synthetic training sample. Do not click links or provide credentials.
